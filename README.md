@@ -1,55 +1,85 @@
 # WaybackPro
 
-[Español](README.es.md)
+Recover Twitter/X posts and media from the Wayback Machine for offline browsing.
 
-WaybackPro searches the Wayback Machine for tweets from a Twitter/X account.
-It saves the text and any photos, videos or GIFs it can recover, then builds
-a gallery you can browse offline. Gaps in the archive show up in `missing.txt`.
+**English** | [Español](README.es.md)
 
-![Offline gallery with search and a year filter](docs/img/gallery-tweets-en.jpg)
+[![PyPI](https://img.shields.io/pypi/v/waybackpro?style=flat&color=2563a8)](https://pypi.org/project/waybackpro/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2563a8?style=flat)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-475569?style=flat)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Hydza/WaybackPro/tests.yml?branch=main&label=tests&style=flat)](https://github.com/Hydza/WaybackPro/actions/workflows/tests.yml)
 
-The example account and tweets are fictional. Images courtesy of NASA,
-ESA/Samantha Cristoforetti, NASA/JPL and the Space Science Institute.
+![Offline gallery with tweet search, a year filter and photos](docs/img/gallery-tweets-en.jpg)
 
-## Install from PyPI
+## Quick Start
 
-WaybackPro requires [Python 3.9 or later](https://www.python.org/downloads/).
+Replace `ACCOUNT` with a Twitter/X handle, without the `@`.
 
 ```sh
 pip install waybackpro
-waybackpro
-```
-
-Run `waybackpro` without arguments to open the interactive menu.
-
-## Recover an account
-
-Replace `ACCOUNT` with the handle, without the @ sign.
-
-```sh
 waybackpro all -u ACCOUNT --open
 ```
 
-WaybackPro saves progress in `archives/ACCOUNT/`. Press Ctrl+C to stop and
-repeat the command to resume. Add `--no-cdn` to use only archived copies of
-media. By default, WaybackPro also checks Twitter's live media servers.
+The gallery opens when the download finishes. Press Ctrl+C to stop early and repeat the command to resume.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `waybackpro` | Open the interactive menu. |
+| `waybackpro search -u ACCOUNT` | Find captures without downloading the posts. |
+| `waybackpro all -l links.txt --list-only` | Process a list of links without expanding the search to entire accounts. |
+| `waybackpro projects` | List saved projects. |
+| `waybackpro status -p ACCOUNT` | Show progress and missing files. |
+| `waybackpro retry -p ACCOUNT` | Resume incomplete searches and retry failed downloads. |
+| `waybackpro verify -p ACCOUNT --hash` | Check saved media against its SHA-256 hashes. |
+| `waybackpro gallery -p ACCOUNT --open` | Rebuild the exports and open the gallery. |
+
+The project folder `archives/ACCOUNT/` contains `gallery.html`, `tweets.csv`, `tweets.json` and a report of missing items in `missing.txt`. Keep `gallery.html` and `media/` together when copying the gallery.
+
+<details>
+<summary>Run from a ZIP or source checkout</summary>
+
+Extract the [release ZIP](https://github.com/Hydza/WaybackPro/releases/latest) or [clone the repository](https://github.com/Hydza/WaybackPro). From the project folder, replace `waybackpro` with `python wayback.py` in any command.
 
 ```sh
-waybackpro status -p ACCOUNT
-waybackpro retry -p ACCOUNT
-waybackpro gallery -p ACCOUNT --open
+python wayback.py all -u ACCOUNT --open
+```
+
+For the interactive menu, double-click `WAYBACK.bat` on Windows or run `sh wayback.sh` on macOS or Linux.
+
+</details>
+
+<details>
+<summary>Date ranges, media sources and request limits</summary>
+
+```sh
+waybackpro all -u ACCOUNT --from 2019 --to 2021 --no-cdn
 waybackpro all --help
 ```
 
-Keep `gallery.html` and `media/` together when copying the gallery. The same
-project folder contains `tweets.csv` and `tweets.json`.
+- `--from` and `--to` accept years or dates in `YYYYMMDD` format.
+- `--no-cdn` skips Twitter’s live media servers and uses archived copies only.
+- `--max-requests 500` caps HTTP requests for this run, including retries and redirects.
 
-## Run from a ZIP or source checkout
+</details>
 
-Extract the [release ZIP](https://github.com/Hydza/WaybackPro/releases/latest)
-or [clone the repository](https://github.com/Hydza/WaybackPro).
-From the project folder, use `python wayback.py`
-in place of `waybackpro`. You can also double-click `WAYBACK.bat` on Windows
-or run `sh wayback.sh` on macOS and Linux.
+<details>
+<summary>Project folders and language</summary>
 
-[MIT license](LICENSE) · [Font license](waybackpro/assets/OFL.txt) · [Security](SECURITY.md)
+Use `-p NAME` to name a project and `--folder PATH` to choose where projects are stored. Set `WAYBACK_DIR` to change the default folder.
+
+```sh
+waybackpro all -u ACCOUNT -p research --folder ./data --lang en
+waybackpro status -p research --folder ./data
+```
+
+Use `--lang en` or `--lang es` to set the language of the CLI and gallery.
+
+</details>
+
+---
+
+[Font license](waybackpro/assets/OFL.txt) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+*Demo account and posts are fictional. Images courtesy of NASA, ESA/Samantha Cristoforetti, NASA/JPL and the Space Science Institute.*

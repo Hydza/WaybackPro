@@ -1,56 +1,85 @@
 # WaybackPro
 
-[English](README.md)
+Recupera tweets, fotos y videos de Wayback Machine en una galería sin conexión.
 
-WaybackPro busca en la Wayback Machine los tweets de una cuenta de Twitter/X.
-Guarda el texto, las fotos, los vídeos y los GIF que puede recuperar y genera
-una galería para consultar sin conexión. En `missing.txt` puedes ver qué faltó.
+[English](README.md) | **Español**
 
-![Galería sin conexión con buscador y filtro por año](docs/img/gallery-tweets-es.jpg)
+[![PyPI](https://img.shields.io/pypi/v/waybackpro?style=flat&color=2563a8)](https://pypi.org/project/waybackpro/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2563a8?style=flat)](https://www.python.org/downloads/)
+[![Licencia MIT](https://img.shields.io/badge/license-MIT-475569?style=flat)](LICENSE)
+[![Pruebas](https://img.shields.io/github/actions/workflow/status/Hydza/WaybackPro/tests.yml?branch=main&label=tests&style=flat)](https://github.com/Hydza/WaybackPro/actions/workflows/tests.yml)
 
-La cuenta y los tweets del ejemplo son ficticios. Imágenes cortesía de NASA,
-ESA/Samantha Cristoforetti, NASA/JPL y el Space Science Institute.
+![Galería sin conexión con buscador de tweets, filtro por año y fotos](docs/img/gallery-tweets-es.jpg)
 
-## Instalación desde PyPI
+## Inicio rápido
 
-Necesitas [Python 3.9 o posterior](https://www.python.org/downloads/).
+Sustituye `CUENTA` por el nombre de usuario de Twitter/X sin la arroba.
 
 ```sh
 pip install waybackpro
-waybackpro
+waybackpro all -u CUENTA --open
 ```
 
-Ejecuta `waybackpro` sin argumentos para abrir el menú interactivo.
+La galería se abre al terminar la descarga. Para detenerla antes, pulsa Ctrl+C. Repite el comando para continuar.
 
-## Recuperar una cuenta
+## Comandos
 
-Sustituye `CUENTA` por el nombre de usuario sin la arroba.
+| Comando | Función |
+| --- | --- |
+| `waybackpro` | Abre el menú interactivo. |
+| `waybackpro search -u CUENTA` | Busca capturas sin descargar las publicaciones. |
+| `waybackpro all -l enlaces.txt --list-only` | Procesa los enlaces de la lista sin buscar cuentas completas. |
+| `waybackpro projects` | Lista los proyectos guardados. |
+| `waybackpro status -p CUENTA` | Muestra el progreso y los archivos pendientes. |
+| `waybackpro retry -p CUENTA` | Reanuda las búsquedas incompletas y reintenta las descargas fallidas. |
+| `waybackpro verify -p CUENTA --hash` | Comprueba los archivos multimedia con sus hashes SHA-256. |
+| `waybackpro gallery -p CUENTA --open` | Regenera las exportaciones y abre la galería. |
+
+En `archives/CUENTA/` encontrarás `gallery.html`, `tweets.csv`, `tweets.json` y un informe de lo que faltó en `missing.txt`. Si copias la galería, mantén juntos `gallery.html` y `media/`.
+
+<details>
+<summary>Ejecutar desde el ZIP o el código fuente</summary>
+
+Descomprime el [ZIP de la versión](https://github.com/Hydza/WaybackPro/releases/latest) o [clona el repositorio](https://github.com/Hydza/WaybackPro). Desde la carpeta del proyecto, sustituye `waybackpro` por `python wayback.py` en los comandos.
 
 ```sh
-waybackpro todo -u CUENTA --abrir
+python wayback.py all -u CUENTA --open
 ```
 
-WaybackPro guarda el progreso en `archives/CUENTA/`. Pulsa Ctrl+C para detener
-la descarga y repite el comando para continuar. Por defecto, también busca
-los archivos multimedia en los servidores de Twitter. Añade `--sin-cdn`
-para usar solo las copias archivadas.
+Para abrir el menú interactivo, haz doble clic en `WAYBACK.bat` en Windows o ejecuta `sh wayback.sh` en macOS o Linux.
+
+</details>
+
+<details>
+<summary>Fechas, origen de los archivos y límite de peticiones</summary>
 
 ```sh
-waybackpro estado -p CUENTA
-waybackpro reintentar -p CUENTA
-waybackpro galeria -p CUENTA --abrir
-waybackpro todo --help
+waybackpro all -u CUENTA --from 2019 --to 2021 --no-cdn
+waybackpro all --help
 ```
 
-Si copias la galería, mantén juntos `gallery.html` y `media/`. La carpeta
-del proyecto también contiene `tweets.csv` y `tweets.json`.
+- `--from` y `--to` aceptan años o fechas en formato `AAAAMMDD`.
+- `--no-cdn` usa solo las copias archivadas de los archivos multimedia y omite los servidores de Twitter.
+- `--max-requests 500` limita la ejecución a 500 peticiones HTTP, incluidos los reintentos y las redirecciones.
 
-## Ejecutar desde el ZIP o el código fuente
+</details>
 
-Descomprime el [ZIP de la versión](https://github.com/Hydza/WaybackPro/releases/latest)
-o [clona el repositorio](https://github.com/Hydza/WaybackPro).
-Desde la carpeta del proyecto, sustituye `waybackpro`
-por `python wayback.py` en los ejemplos. También puedes abrir `WAYBACK.bat` en
-Windows o ejecutar `sh wayback.sh` en macOS y Linux.
+<details>
+<summary>Carpetas de proyectos e idioma</summary>
 
-[Licencia MIT](LICENSE) · [Licencia de la fuente](waybackpro/assets/OFL.txt) · [Seguridad](SECURITY.md)
+Usa `-p NOMBRE` para nombrar el proyecto y `--folder RUTA` para elegir dónde guardarlo. Define `WAYBACK_DIR` para cambiar la carpeta predeterminada.
+
+```sh
+waybackpro all -u CUENTA -p estudio --folder ./datos --lang es
+waybackpro status -p estudio --folder ./datos
+```
+
+Usa `--lang es` o `--lang en` para elegir el idioma de la terminal y la galería.
+
+</details>
+
+---
+
+[Licencia de la fuente](waybackpro/assets/OFL.txt) · [Seguridad](SECURITY.md) · [Historial de cambios](CHANGELOG.md)
+
+*La cuenta y los tweets son ficticios. Imágenes cortesía de NASA, ESA/Samantha Cristoforetti, NASA/JPL y el Space Science Institute.*
