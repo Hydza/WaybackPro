@@ -1,0 +1,44 @@
+name: Bug report / Error
+description: Something does not work as expected. / Algo no funciona como debería.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version / Versión
+      description: Output of `waybackpro --version` (or `python wayback.py --version`).
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system / Sistema operativo
+      options: [Windows, macOS, Linux, Other / Otro]
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version / Versión de Python
+      placeholder: "3.12"
+  - type: textarea
+    id: command
+    attributes:
+      label: Command / Comando
+      description: What you ran (remove any proxy password). / Lo que ejecutaste (quita las contraseñas de proxy).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected / Qué pasó y qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Bitácora
+      description: Relevant lines from `run.log` in the project folder. / Líneas relevantes de `run.log` en la carpeta del proyecto.
+      render: text

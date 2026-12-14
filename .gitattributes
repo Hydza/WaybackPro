@@ -1,0 +1,11 @@
+# Normalize line endings in the repository; check text files out natively.
+* text=auto
+
+# Windows batch files must use CRLF: cmd.exe misreads labels and GOTO with LF-only lines.
+*.bat text eol=crlf
+# Shell scripts must use LF, or "sh" fails with "\r: command not found".
+*.sh text eol=lf
+
+*.jpg binary
+*.png binary
+*.woff2 binary

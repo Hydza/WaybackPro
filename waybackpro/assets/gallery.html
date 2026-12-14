@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>__TITLE__ | Wayback Machine archive</title>
+<script>
+// Browsers may block storage for local files.
+const store = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (error) {
+      if (error.name !== 'SecurityError') throw error;
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (error) {
+      if (error.name !== 'SecurityError' && error.name !== 'QuotaExceededError') throw error;
+    }
+  }
+};
+
+const theme = store.get('wbp-theme');
+if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+</script>
+<style>
+__FONT__
+:root{
+  color-scheme:light;
+  --ground:#e9eeef; --paper:#fff; --slate:#2c4354; --on-slate:#f6fafb; --on-slate-dim:#d0dce3;
+  --ink:#182128; --muted:#4f5f69; --rule:#dce4e5; --ledger:#17634e; --ledger-wash:#d1e7de;
+  --bar:#778f9b; --tile:#c3cbcf; --hover:#0000000a;
+  --font:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gap:12px;
+  --mosaic-gap:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --ground:#182026; --paper:#212b32; --slate:#0f161b; --on-slate:#e4e9ec; --on-slate-dim:#b6c5cf;
+  --ink:#e4e9ec; --muted:#97a5ae; --rule:#2e3a42; --ledger:#7fcba9; --ledger-wash:#20372f;
+  --bar:#758d9b; --tile:#2b363e; --hover:#ffffff0d;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#182026; --paper:#212b32; --slate:#0f161b; --on-slate:#e4e9ec; --on-slate-dim:#b6c5cf;
+  --ink:#e4e9ec; --muted:#97a5ae; --rule:#2e3a42; --ledger:#7fcba9; --ledger-wash:#20372f;
+  --bar:#758d9b; --tile:#2b363e; --hover:#ffffff0d;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--font)}
+a{color:var(--ledger);text-underline-offset:2px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+header :focus-visible,#lb :focus-visible{outline-color:var(--on-slate)}
+.seg button:focus-visible{outline-offset:-4px}
+.seg button[aria-pressed="true"]:focus-visible{outline-color:var(--slate)}
+[hidden]{display:none!important}
+input,select,button{font:inherit;color:inherit}
+
+header{background:var(--slate);color:var(--on-slate)}
+.top{max-width:936px;margin:0 auto;padding:22px 24px 16px;display:flex;gap:16px 24px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+.top .id{flex:1 1 380px;min-width:0}
+h1{font-size:30px;line-height:1.15;font-weight:780;letter-spacing:-.01em;margin:0;overflow-wrap:anywhere}
+#summary{margin:4px 0 0;color:var(--on-slate-dim);max-width:70ch;overflow-wrap:anywhere}
+.prefs{display:flex;gap:8px;flex-wrap:wrap}
+
+.seg{display:inline-flex;border:1px solid #ffffff2e;border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;padding:6px 12px;cursor:pointer;color:var(--on-slate-dim)}
+.seg button+button{border-left:1px solid #ffffff1f}
+.seg button:hover{color:var(--on-slate)}
+.seg button[aria-pressed="true"]{background:var(--on-slate);color:var(--slate);font-weight:650}
+.prefs .seg button{padding:6px 10px;font-size:14px}
+
+.controls{position:sticky;top:0;z-index:5;background:var(--slate);border-top:1px solid #ffffff1a}
+.controls .in{max-width:936px;margin:0 auto;padding:10px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;
+  --ctl-h:40px}
+#q,select{height:var(--ctl-h);background-color:#ffffff14;color:var(--on-slate);border:1px solid #ffffff2e;border-radius:6px;padding:0 12px}
+#q:hover,select:hover{border-color:#ffffff55}
+#q{flex:1 1 180px;min-width:0;padding-left:36px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d0dce3' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 11px center/17px #ffffff14}
+#user{max-width:180px}
+#q::placeholder{color:var(--on-slate-dim)}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:34px;min-width:0;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23d5dde2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+select option{color:#182128;background:#fff}
+.controls .seg{height:var(--ctl-h)}
+.controls .seg button{padding:0 16px;min-width:88px}
+
+.layout{max-width:936px;margin:0 auto;padding:24px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:32px;align-items:start}
+#years[hidden]+.feed{grid-column:1 / -1;width:100%;justify-self:center}
+
+#years{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px}
+#years button{display:grid;grid-template-columns:3.2em 1fr auto;align-items:center;gap:8px;width:100%;
+  background:none;border:0;border-radius:4px;padding:6px 8px;cursor:pointer;text-align:left;color:var(--muted)}
+#years button:hover{background:var(--hover)}
+#years .y{font-weight:650;color:var(--ink)}
+#years .bar{height:8px;border-radius:1px;background:var(--bar);width:calc(var(--w) * 100%);min-width:2px}
+#years .n{font-size:13px;font-variant-numeric:tabular-nums}
+#years button[aria-pressed="true"]{background:var(--ledger-wash)}
+#years button[aria-pressed="true"] .bar{background:var(--ledger)}
+#years button[aria-pressed="true"] .y{color:var(--ledger)}
+#years button.all{grid-template-columns:1fr auto;margin-bottom:6px}
+#years button:disabled{opacity:.45;cursor:default}
+
+.results{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted)}
+#count{margin:0 0 12px}
+#count:empty{display:none}
+#reset,#more{color:var(--ledger);font-weight:650;background:none;border:0;cursor:pointer}
+#reset{padding:6px 0;margin-bottom:12px;text-decoration:underline;text-underline-offset:3px}
+#more{display:block;margin:20px auto 0;padding:9px 24px;border:1px solid;border-radius:6px}
+#more:hover{background:var(--ledger-wash)}
+.feed{max-width:680px;min-width:0}
+.month{font-size:19px;font-weight:700;margin:32px 0 12px;display:flex;gap:12px;justify-content:space-between;align-items:baseline}
+#out>.month:first-child{margin-top:0}
+.month small{font-size:14px;font-weight:400;color:var(--muted);flex-shrink:0}
+.sheet,.empty{background:var(--paper);border-radius:8px;box-shadow:0 1px 3px #00000012}
+
+.rec{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:20px 22px 20px 18px}
+.rec+.rec{border-top:1px solid var(--rule)}
+.when{color:var(--ledger);font-size:14px;line-height:1.35;padding-top:2px}
+.when b{display:block;font-weight:700;font-size:15px}
+.who{margin:0 0 2px;color:var(--muted);overflow-wrap:anywhere}
+.who b{color:var(--ink)}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px;max-width:62ch}
+
+.media{display:grid;gap:var(--gap);margin:0 0 14px;max-width:560px}
+.media.n2,.media.n4{grid-template-columns:1fr 1fr}
+.media.n3{grid-template-columns:2fr 1fr}
+.media.n3 .th:first-child{grid-row:span 2}
+.media.n2 .th,.media.n4 .th{aspect-ratio:1}
+.media.n3{aspect-ratio:3/2;grid-template-rows:1fr 1fr}  /* one tall tile + two stacked, filling a 3:2 block */
+.th{position:relative;display:block;width:100%;padding:0;border:0;border-radius:6px;background:var(--tile);
+  cursor:zoom-in;overflow:hidden}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.media.n1 .th{background:none;justify-self:start;width:auto;max-width:100%}
+.media.n1 .th img,.media.n1 .th video{object-fit:contain;width:auto;max-width:100%;max-height:460px;border-radius:6px}
+.tag{position:absolute;left:8px;bottom:8px;background:#000000b3;color:#fff;font-size:12px;padding:1px 7px;border-radius:3px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted)}
+.foot .sid{margin-left:auto;font-size:13px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+
+.mosaic{columns:200px;column-gap:var(--mosaic-gap)}
+.mosaic .th{break-inside:avoid;margin-bottom:var(--mosaic-gap);box-shadow:0 1px 2px #0000001f}
+.mosaic .th img,.mosaic .th video{height:auto}
+.empty{color:var(--muted);padding:48px 20px;text-align:center;margin:0}
+.orphans{margin-top:40px}
+
+#lb{position:fixed;inset:0;z-index:20;background:#0b1014;display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 72px 20px}
+#lb.open{display:flex;animation:fade .12s ease-out}
+@keyframes fade{from{opacity:0}}
+#lbStage{display:flex;max-width:100%;min-height:0;flex:1;align-items:center;justify-content:center}
+#lb img,#lb video{max-width:100%;max-height:100%;object-fit:contain}
+#lbCap{color:#d8dfe3;max-width:min(100%,70ch);padding:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:20vh;overflow:auto}
+#lbCap b{color:#fff;font-weight:650}
+#lbCap b:not(:empty){margin-right:10px}
+#lb button{position:fixed;background:none;border:0;color:#fff;cursor:pointer;border-radius:4px}
+#lb button:hover{background:#ffffff1f}
+#lb .prev,#lb .next{top:50%;transform:translateY(-50%);font-size:34px;width:52px;height:72px}
+#lb .prev{left:10px}#lb .next{right:10px}
+#lb .close{top:10px;right:12px;font-size:16px;padding:8px 12px}
+
+footer{max-width:936px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);font-size:14px}
+
+@media (max-width:820px){
+  .top{padding:16px 16px 12px}h1{font-size:24px}
+  .controls .in{padding:8px 16px;display:grid;grid-template-columns:1fr 1fr;--ctl-h:44px}
+  #q,#user,.controls .seg{grid-column:1 / -1;max-width:none}
+  #q{width:100%}
+  #user{grid-row:3}
+  .prefs .seg button{min-height:40px;padding:6px 9px}
+  .controls .seg button{flex:1}
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+  #years{position:static;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:4px}
+  #years button{grid-template-columns:auto;grid-template-rows:auto 36px auto;justify-items:center;gap:2px;width:auto;padding:4px 8px}
+  #years button:focus-visible{outline-offset:-2px}
+  #years .bar{width:10px;height:calc(var(--w) * 36px);min-height:2px;align-self:end}
+  #years button.all{grid-template-rows:auto auto;grid-template-columns:auto;margin:0;align-self:end}
+  #years .long{display:none}
+  .rec{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px}
+  .when b{display:inline;margin-right:6px}
+  :root{--gap:8px;--mosaic-gap:10px}
+  .mosaic{columns:2}
+  #lb{padding:48px 8px 12px}#lb .prev,#lb .next{width:40px}
+}
+@media (prefers-reduced-motion: reduce){#lb.open{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="id"><h1>__TITLE__</h1><p id="summary"></p></div>
+    <div class="prefs">
+      <span class="seg" role="group" id="themeSeg" data-i18n-label="theme">
+        <button type="button" data-theme-choice="system" data-i18n="system"></button><button type="button" data-theme-choice="light" data-i18n="light"></button><button type="button" data-theme-choice="dark" data-i18n="dark"></button>
+      </span>
+      <span class="seg" role="group" id="langSeg" data-i18n-label="language">
+        <button type="button" data-lang-choice="es" lang="es" title="Español">ES</button><button type="button" data-lang-choice="en" lang="en" title="English">EN</button>
+      </span>
+    </div>
+  </div>
+  <div class="controls"><div class="in">
+    <input id="q" type="search" autocomplete="off" data-i18n-ph="search" data-i18n-label="searchLabel">
+    <select id="filter" data-i18n-label="contentType">
+      <option value="all" data-i18n="fAll"></option><option value="media" data-i18n="fMedia"></option>
+      <option value="photo" data-i18n="fPhoto"></option><option value="video" data-i18n="fVideo"></option><option value="text" data-i18n="fText"></option>
+    </select>
+    <select id="user" data-i18n-label="account" hidden><option value="" data-i18n="allAccounts"></option></select>
+    <select id="sort" data-i18n-label="order"><option value="desc" data-i18n="newest"></option><option value="asc" data-i18n="oldest"></option></select>
+    <span class="seg" role="group" data-i18n-label="view">
+      <button type="button" id="vTweets" aria-pressed="true">Tweets</button><button type="button" id="vMosaic" aria-pressed="false" data-i18n="mosaic"></button>
+    </span>
+  </div></div>
+</header>
+<div class="layout">
+  <nav id="years" data-i18n-label="years"></nav>
+  <main class="feed" id="feed">
+    <div class="results"><p id="count" role="status"></p><button type="button" id="reset" hidden data-i18n="reset"></button></div>
+    <div id="out"></div>
+    <button type="button" id="more" hidden data-i18n="more" aria-controls="out"></button>
+  </main>
+</div>
+<div id="lb" role="dialog" aria-modal="true" data-i18n-label="viewer">
+  <button type="button" class="close" data-i18n="close"></button><button type="button" class="prev" data-i18n-label="prev">‹</button>
+  <div id="lbStage"></div><div id="lbCap" aria-live="polite"></div><button type="button" class="next" data-i18n-label="next">›</button>
+</div>
+<footer id="foot"></footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+const plural = (n, one, many, loc) => n.toLocaleString(loc) + ' ' + (n === 1 ? one : many);
+const STR = {
+  en: {
+    locale: 'en-GB', docTitle: 'Wayback Machine archive', theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark', language: 'Language',
+    search: 'Search text, user or tweet number', searchLabel: 'Search', contentType: 'Content type',
+    fAll: 'Everything', fMedia: 'With photos or video', fPhoto: 'With photos', fVideo: 'With video or GIF', fText: 'Text only',
+    account: 'Account', allAccounts: 'All accounts', order: 'Order', newest: 'Newest', oldest: 'Oldest',
+    view: 'View', mosaic: 'Mosaic', years: 'Filter by year', allYears: 'All', allYearsLong: ' years', viewer: 'Viewer',
+    close: 'Close (Esc)', prev: 'Previous', next: 'Next', noDate: 'No date', unknownDate: 'Unknown date',
+    noTweet: 'No related tweet', orphans: 'Files without a related tweet',
+    tweets: n => plural(n, 'tweet', 'tweets', 'en'), files: n => plural(n, 'file', 'files', 'en'),
+    likes: n => plural(n, 'like', 'likes', 'en'), retweets: n => plural(n, 'retweet', 'retweets', 'en'),
+    ofTotal: (shown, total) => `${STR.en.tweets(shown)} of ${total.toLocaleString('en')}`,
+    summary: (tw, files, who, range) => (who ? who + ': ' : '') + `${STR.en.tweets(tw)} and ${STR.en.files(files)} recovered`
+      + (range ? ', ' + range : '') + '.',
+    range: (a, b) => a === b ? `from ${a}` : `from ${a} to ${b}`,
+    capture: 'Wayback capture', original: 'Original tweet',
+    viewPhoto: 'View photo', viewVideo: 'View video', viewGif: 'View GIF', video: 'Video', of: (i, n) => `${i} of ${n}`,
+    emptyTweets: 'No tweet matches. Try another word or remove a filter.',
+    emptyMedia: 'No photos or videos match these filters.',
+    noTweets: 'This archive has no tweets yet.', noMedia: 'This archive has no photos or videos.',
+    incomplete: 'Search incomplete. See missing.txt for the pending searches.',
+    more: 'Load more', reset: 'Clear filters',
+    footer: (date, v) => `Generated on ${date} with WaybackPro ${v}. Works offline: the photos and videos are in the media/ folder, next to this file.`,
+    variants: {large: 'large', standard: 'standard', medium: 'medium', small: 'small', thumbnail: 'thumbnail', archived: 'archived'},
+  },
+  es: {
+    locale: 'es', docTitle: 'archivo de la Wayback Machine', theme: 'Tema', system: 'Sistema', light: 'Claro', dark: 'Oscuro', language: 'Idioma',
+    search: 'Buscar texto, usuario o número de tweet', searchLabel: 'Buscar', contentType: 'Tipo de contenido',
+    fAll: 'Todo', fMedia: 'Con fotos o vídeo', fPhoto: 'Con fotos', fVideo: 'Con vídeo o GIF', fText: 'Solo texto',
+    account: 'Cuenta', allAccounts: 'Todas las cuentas', order: 'Orden', newest: 'Más nuevos', oldest: 'Más antiguos',
+    view: 'Vista', mosaic: 'Mosaico', years: 'Filtrar por año', allYears: 'Todos', allYearsLong: ' los años', viewer: 'Visor',
+    close: 'Cerrar (Esc)', prev: 'Anterior', next: 'Siguiente', noDate: 'Sin fecha', unknownDate: 'Fecha desconocida',
+    noTweet: 'Sin tweet asociado', orphans: 'Archivos sin tweet asociado',
+    tweets: n => plural(n, 'tweet', 'tweets', 'es'), files: n => plural(n, 'archivo', 'archivos', 'es'),
+    likes: n => plural(n, 'me gusta', 'me gusta', 'es'), retweets: n => plural(n, 'retweet', 'retweets', 'es'),
+    ofTotal: (shown, total) => `${STR.es.tweets(shown)} de ${total.toLocaleString('es')}`,
+    summary: (tw, files, who, range) => (who ? who + ': ' : '') + `${STR.es.tweets(tw)} y ${STR.es.files(files)} recuperados`
+      + (range ? ', ' + range : '') + '.',
+    range: (a, b) => (a === b ? `de ${a}` : `de ${a} a ${b}`).toLowerCase(),
+    capture: 'Captura en Wayback', original: 'Tweet original',
+    viewPhoto: 'Ver foto', viewVideo: 'Ver vídeo', viewGif: 'Ver GIF', video: 'Vídeo', of: (i, n) => `${i} de ${n}`,
+    emptyTweets: 'Ningún tweet coincide. Prueba con otra palabra o quita algún filtro.',
+    emptyMedia: 'No hay fotos ni vídeos con estos filtros.',
+    noTweets: 'Este archivo aún no tiene tweets.', noMedia: 'Este archivo no tiene fotos ni vídeos.',
+    incomplete: 'Búsqueda incompleta. Consulta las búsquedas pendientes en missing.txt.',
+    more: 'Cargar más', reset: 'Limpiar filtros',
+    footer: (date, v) => `Generado el ${date} con WaybackPro ${v}. Funciona sin conexión: las fotos y los vídeos están en la carpeta media/, junto a este archivo.`,
+    variants: {large: 'grande', standard: 'estándar', medium: 'mediana', small: 'pequeña', thumbnail: 'miniatura', archived: 'archivada'},
+  },
+};
+const savedLang = store.get('wbp-lang');
+let lang = STR[savedLang] ? savedLang : (STR[D.meta.lang] ? D.meta.lang : 'en');
+const T = () => STR[lang];
+
+const isVid = m => m.k === 'video' || m.k === 'gif';
+// Encode path segments separately to preserve directory separators.
+const src = f => f.split('/').map(encodeURIComponent).join('/');
+const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+const asDate = s => { if (!s) return null; const d = new Date(s); return isNaN(d) ? null : d; };
+const fmtDay = d => d.toLocaleDateString(T().locale, {day: 'numeric', month: 'short', year: 'numeric'});
+const fmtTime = d => d.toLocaleTimeString(T().locale, {hour: '2-digit', minute: '2-digit'});
+const fmtMonth = d => cap1(d.toLocaleDateString(T().locale, {month: 'long', year: 'numeric'}));
+const fmtLong = s => { const d = asDate(s); return d ? fmtDay(d) + ', ' + fmtTime(d) : T().unknownDate; };
+// The date shown on each record, its month heading and the year index all use local time.
+for (const t of D.tweets) {
+  t.local = asDate(t.date);
+  t.year = t.local ? String(t.local.getFullYear()) : '';
+  t.month = t.local ? t.year + '-' + t.local.getMonth() : 'none';
+}
+const timestamp = t => t.local ? t.local.getTime() : -Infinity;
+D.tweets.sort((a, b) => timestamp(b) - timestamp(a));
+const years = [...new Set(D.tweets.map(t => t.year).filter(Boolean))];
+const users = [...new Set(D.tweets.map(t => t.user).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+const nMedia = D.tweets.reduce((a, t) => a + t.m.length, 0) + D.orphans.length;
+const dates = D.tweets.map(t => t.local).filter(Boolean);
+for (const u of users) $('#user').append(new Option('@' + u, u.toLowerCase()));
+$('#user').hidden = users.length < 2;
+
+let view = 'tweets', yr = '', list = [], shown = 0, lbItems = [], lbIdx = 0, lbReturn = null, curMonth = null, curSheet = null;
+const PAGE = 40;
+const monthCounts = new Map();
+const orphanItems = D.orphans.map(m => ({m, orphan: true}));
+let trailing = [];
+
+function applyTheme(choice) {
+  if (choice === 'light' || choice === 'dark') document.documentElement.dataset.theme = choice;
+  else delete document.documentElement.dataset.theme;
+  for (const b of $$('[data-theme-choice]')) b.setAttribute('aria-pressed', String(b.dataset.themeChoice === choice));
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = $('h1').textContent + ' | ' + T().docTitle;
+  for (const e of $$('[data-i18n]')) e.textContent = T()[e.dataset.i18n];
+  for (const e of $$('[data-i18n-ph]')) e.placeholder = T()[e.dataset.i18nPh];
+  for (const e of $$('[data-i18n-label]')) e.setAttribute('aria-label', T()[e.dataset.i18nLabel]);
+  for (const b of $$('[data-lang-choice]')) b.setAttribute('aria-pressed', String(b.dataset.langChoice === lang));
+  let who = '';
+  if (users.length === 1) { const name = (D.tweets.find(t => t.name) || {}).name; who = name ? `${name} (@${users[0]})` : '@' + users[0]; }
+  else if (users.length > 1) who = users.map(u => '@' + u).join(', ');
+  const range = dates.length ? T().range(fmtMonth(dates[dates.length - 1]), fmtMonth(dates[0])) : '';
+  $('#summary').textContent = T().summary(D.tweets.length, nMedia, who, range)
+    + (D.meta.incomplete ? ' ' + T().incomplete : '');
+  const gen = asDate(D.meta.generated);
+  $('#foot').textContent = T().footer(gen ? fmtLong(D.meta.generated) : D.meta.generated, D.meta.version);
+}
+for (const b of $$('[data-theme-choice]')) b.onclick = () => { store.set('wbp-theme', b.dataset.themeChoice); applyTheme(b.dataset.themeChoice); };
+for (const b of $$('[data-lang-choice]')) b.onclick = () => { lang = b.dataset.langChoice; store.set('wbp-lang', lang); applyLang(); render(); };
+
+function linkify(node, text) {
+  const re = /https?:\/\/[^\s]+/g; let last = 0, m;
+  while ((m = re.exec(text))) {
+    // Keep balanced parentheses in links such as wiki/X_(Y).
+    let url = m[0];
+    for (;;) {
+      const c = url.slice(-1);
+      if ('.,;:!?\'"…'.includes(c)) url = url.slice(0, -1);
+      else if (c === ')' && url.split('(').length < url.split(')').length) url = url.slice(0, -1);
+      else break;
+    }
+    node.append(text.slice(last, m.index));
+    const a = el('a', null, url); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; node.append(a);
+    last = m.index + url.length;
+    re.lastIndex = last;
+  }
+  node.append(text.slice(last));
+}
+
+function thumb(m, caption, group, idx) {
+  const d = el('button', 'th'); d.type = 'button';
+  const what = isVid(m) ? (m.k === 'gif' ? T().viewGif : T().viewVideo) : T().viewPhoto;
+  d.setAttribute('aria-label', what + (caption ? ': ' + caption.slice(0, 80) : ''));
+  if (isVid(m)) {
+    const v = el('video'); v.src = src(m.f); v.muted = true; v.preload = 'metadata'; v.playsInline = true;
+    if (m.k === 'gif') { v.loop = true; v.autoplay = true; }
+    d.append(v, el('span', 'tag', m.k === 'gif' ? 'GIF' : T().video));
+  } else {
+    const i = el('img'); i.loading = 'lazy'; i.src = src(m.f); i.alt = ''; d.append(i);
+    const label = T().variants[m.v];
+    if (label) d.append(el('span', 'tag', label));
+  }
+  d.addEventListener('click', () => openLb(group, idx, d));
+  return d;
+}
+
+function record(t) {
+  const c = el('article', 'rec');
+  const when = el('div', 'when'); const d = t.local;
+  if (d) when.append(el('b', null, fmtDay(d)), fmtTime(d)); else when.append(el('b', null, T().noDate));
+  const body = el('div');
+  if (users.length > 1) {
+    const who = el('p', 'who'); who.append(el('b', null, t.name || '@' + (t.user || '?')));
+    if (t.name && t.user) who.append(' @' + t.user);
+    body.append(who);
+  }
+  if (t.text) { const p = el('p', 'text'); linkify(p, t.text); body.append(p); }
+  if (t.m.length) {
+    const g = el('div', 'media n' + Math.min(t.m.length, 4));
+    const group = t.m.map(m => ({m, when: t.date, text: t.text}));
+    t.m.slice(0, 4).forEach((m, i) => g.append(thumb(m, t.text, group, i)));
+    if (t.m.length > 4) g.lastChild.append(el('span', 'tag', '+' + (t.m.length - 4)));
+    body.append(g);
+  }
+  const f = el('div', 'foot'); const st = t.stats || {};
+  if (st.likes != null) f.append(el('span', null, T().likes(st.likes)));
+  if (st.retweets != null) f.append(el('span', null, T().retweets(st.retweets)));
+  for (const [label, href] of [[T().capture, t.wb], [T().original, t.tw]]) {
+    if (!href) continue;
+    const link = el('a', null, label);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    f.append(link);
+  }
+  f.append(el('span', 'sid', t.id));
+  body.append(f);
+  c.append(when, body);
+  return c;
+}
+
+// Count all years before applying the selected year.
+function matches(t, q, f, usr) {
+  if (usr && (t.user || '').toLowerCase() !== usr) return false;
+  if (q && !((t.text || '').toLowerCase().includes(q) || (t.user || '').toLowerCase().includes(q) || t.id.includes(q))) return false;
+  if (f === 'media') return t.m.length > 0;
+  if (f === 'photo') return t.m.some(m => !isVid(m));
+  if (f === 'video') return t.m.some(isVid);
+  if (f === 'text') return t.m.length === 0;
+  return true;
+}
+
+function drawYears(pool) {
+  const nav = $('#years'); nav.textContent = '';
+  nav.hidden = years.length < 2;
+  if (nav.hidden) return;
+  const by = new Map(years.map(y => [y, 0]));
+  for (const t of pool) if (t.year) by.set(t.year, by.get(t.year) + 1);
+  const max = Math.max(1, ...by.values());
+  const mk = (y, n, w) => {
+    const b = el('button', y ? null : 'all'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(yr === y));
+    const lab = el('span', 'y', y || T().allYears); if (!y) lab.append(el('span', 'long', T().allYearsLong)); b.append(lab);
+    if (y) { const bar = el('span', 'bar'); bar.style.setProperty('--w', w); b.append(bar); }
+    b.append(el('span', 'n', n.toLocaleString(T().locale)));
+    if (y && !n && yr !== y) b.disabled = true;
+    b.onclick = () => {
+      yr = (yr === y ? '' : y);
+      render();
+      nav.querySelector('[aria-pressed="true"]').focus();
+    };
+    return b;
+  };
+  nav.append(mk('', pool.length, 0));
+  const ordered = $('#sort').value === 'asc' ? years.slice().reverse() : years;
+  for (const y of ordered) nav.append(mk(y, by.get(y), by.get(y) / max));
+}
+
+function render() {
+  const out = $('#out'); out.textContent = ''; shown = 0; curMonth = null; curSheet = null;
+  const q = $('#q').value.trim().toLowerCase(), f = $('#filter').value, usr = $('#user').value;
+  const active = q || usr || yr || f !== 'all';
+  $('#reset').hidden = !active;
+  const pool = D.tweets.filter(tweet => matches(tweet, q, f, usr));
+  drawYears(pool);
+  const items = yr ? pool.filter(tweet => tweet.year === yr) : pool;
+  if ($('#sort').value === 'asc') items.reverse();
+  // Unlinked files can be filtered by type, but have no searchable tweet or year.
+  function accepts(media) {
+    if (f === 'photo') return !isVid(media);
+    if (f === 'video') return isVid(media);
+    return f !== 'text';
+  }
+  let files = [];
+  if (!q && !usr && !yr) {
+    files = f === 'all' ? orphanItems : orphanItems.filter(item => accepts(item.m));
+  }
+  if (view === 'tweets') {
+    list = items;
+    trailing = files;
+    monthCounts.clear();
+    for (const t of list) monthCounts.set(t.month, (monthCounts.get(t.month) || 0) + 1);
+    $('#count').textContent = active ? T().ofTotal(list.length, D.tweets.length) : '';
+    if (!list.length && !trailing.length) out.append(el('p', 'empty', active ? T().emptyTweets : T().noTweets));
+  } else {
+    trailing = [];
+    list = [];
+    for (const tweet of items) {
+      for (const m of tweet.m) {
+        if (accepts(m)) list.push({m, when: tweet.date, text: tweet.text});
+      }
+    }
+    for (const it of files) list.push(it);
+    $('#count').textContent = T().files(list.length);
+    if (list.length) out.append(el('div', 'mosaic'));
+    else out.append(el('p', 'empty', active ? T().emptyMedia : T().noMedia));
+  }
+  more();
+}
+
+function more() {
+  const out = $('#out');
+  const total = list.length + trailing.length;
+  const end = Math.min(total, shown + PAGE);
+  for (; shown < end; shown++) {
+    if (shown >= list.length) {
+      const i = shown - list.length;
+      if (!i) {
+        const h = el('h2', 'month orphans', T().orphans);
+        h.append(el('small', null, T().files(trailing.length)));
+        curSheet = el('div', 'mosaic'); out.append(h, curSheet);
+      }
+      curSheet.append(thumb(trailing[i].m, '', trailing, i));
+      continue;
+    }
+    const it = list[shown];
+    if (view === 'mosaic') { out.firstChild.append(thumb(it.m, it.text, list, shown)); continue; }
+    const key = it.month;
+    if (key !== curMonth) {
+      curMonth = key;
+      const n = monthCounts.get(key);
+      const d = it.local;
+      const h = el('h2', 'month', d ? fmtMonth(d) : T().noDate); h.append(el('small', null, T().tweets(n)));
+      curSheet = el('div', 'sheet'); out.append(h, curSheet);
+    }
+    curSheet.append(record(it));
+  }
+  $('#more').hidden = shown >= total;
+}
+
+$('#more').onclick = more;
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting && !$('#more').hidden) more();
+  }, {rootMargin: '1200px'}).observe($('#more'));
+}
+
+function openLb(group, idx, from) {
+  lbItems = group; lbIdx = idx; lbReturn = from || null; showLb();
+  $('#lb').classList.add('open'); document.body.style.overflow = 'hidden'; $('#lb .close').focus();
+}
+function showLb() {
+  const it = lbItems[lbIdx]; const st = $('#lbStage'); st.textContent = '';
+  const media = el(isVid(it.m) ? 'video' : 'img');
+  media.src = src(it.m.f);
+  if (isVid(it.m)) {
+    media.controls = true;
+    media.autoplay = true;
+    media.loop = it.m.k === 'gif';
+  } else {
+    media.alt = it.text || '';
+  }
+  st.append(media);
+  const cap = $('#lbCap'); cap.textContent = '';
+  cap.append(el('b', null, lbItems.length > 1 ? T().of(lbIdx + 1, lbItems.length) : ''), it.orphan ? T().noTweet : fmtLong(it.when));
+  if (it.text) cap.append('\n' + it.text);
+  $('#lb .prev').hidden = $('#lb .next').hidden = lbItems.length < 2;
+}
+function closeLb() {
+  $('#lb').classList.remove('open'); $('#lbStage').textContent = ''; document.body.style.overflow = '';
+  if (lbReturn && lbReturn.isConnected) lbReturn.focus();
+}
+const step = d => { lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; showLb(); };
+$('#lb .close').onclick = closeLb; $('#lb .prev').onclick = () => step(-1); $('#lb .next').onclick = () => step(1);
+$('#lb').addEventListener('click', e => { if (e.target.id === 'lb' || e.target.id === 'lbStage') closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!$('#lb').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    if (e.target.tagName === 'VIDEO' || lbItems.length < 2) return;
+    e.preventDefault();
+    step(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+  else if (e.key === 'Tab') {
+    const f = [...$('#lb').querySelectorAll('button:not([hidden]),video')]; const i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+
+let timer;
+$('#q').addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(render, 200);
+});
+$('#reset').onclick = () => {
+  clearTimeout(timer);
+  $('#q').value = $('#user').value = yr = '';
+  $('#filter').value = 'all';
+  render();
+  $('#q').focus();
+};
+for (const id of ['#filter', '#sort', '#user']) $(id).onchange = render;
+function setView(mode) {
+  view = mode;
+  $('#vTweets').setAttribute('aria-pressed', String(mode === 'tweets'));
+  $('#vMosaic').setAttribute('aria-pressed', String(mode === 'mosaic'));
+  render();
+}
+$('#vTweets').onclick = () => setView('tweets');
+$('#vMosaic').onclick = () => setView('mosaic');
+
+applyTheme(theme || 'system');
+applyLang();
+render();
+})();
+</script>
+</body>
+</html>
